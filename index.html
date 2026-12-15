@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>ქიმიის ლაბორატორია — ქიმიური ბმები</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2942;--text:#eef4ff;--muted:#a9b8d0;--line:#2b3b56;--blue:#69a7ff;--cyan:#65e0d0;--green:#62d69a;--red:#ff7c89;--yellow:#ffd477}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172d4c 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{padding:30px 18px 20px;text-align:center;border-bottom:1px solid var(--line)}header .tag{display:inline-block;border:1px solid #3b5b83;border-radius:999px;padding:4px 12px;color:var(--cyan);font-size:13px}h1{font-size:clamp(28px,5vw,44px);margin:12px 0 4px}header p{color:var(--muted);margin:0 auto;max-width:720px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px;background:#0d1728;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:12px;font-weight:650;cursor:pointer;transition:.15s}
+button:hover,.tab:hover{border-color:var(--blue);transform:translateY(-1px)}button.primary{background:linear-gradient(135deg,#2874d8,#2455a8);border:0}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tab.active{background:#244a78;border-color:var(--blue);color:white}
+main{max-width:1050px;margin:auto;padding:22px 16px 60px}.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card,.panel{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}.card h3,.panel h2{margin-top:0}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:999px;padding:3px 9px;background:#203653;color:#b9d8ff;font-size:12px;margin:2px}
+h2{font-size:25px;margin:4px 0 14px}h3{font-size:18px}.big{font-size:30px;font-weight:800;color:var(--cyan)}.formula{font-family:ui-monospace,monospace;font-size:23px;letter-spacing:2px;text-align:center;padding:14px;background:#0b1627;border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:#bcd6f7}
+.callout{padding:12px 14px;border-left:4px solid var(--cyan);background:#10283a;border-radius:8px;margin:12px 0}.warn{border-color:var(--yellow);background:#30291b}
+.lesson{margin:12px 0}.lesson summary{cursor:pointer;font-weight:700;padding:8px 0;color:#d7e8ff}.lesson p{margin:7px 0;color:#d1dced}
+label{display:block;margin:9px 0 5px;color:#d5e3f7;font-weight:650}select,input[type=text]{width:100%;background:#0c1728;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:10px;font:inherit}
+.question{font-size:19px;font-weight:750;margin:10px 0 15px}.answers{display:grid;gap:9px}.answer{width:100%;text-align:left;background:#111e31;border:1px solid var(--line);padding:12px;border-radius:11px}.answer.correct{border-color:var(--green);background:#123326}.answer.wrong{border-color:var(--red);background:#3a2028}.feedback{margin-top:14px;padding:14px;border-radius:12px;background:#10283a;border:1px solid var(--line)}.feedback.good{border-color:var(--green)}.feedback.bad{border-color:var(--red)}
+.progress{height:9px;background:#26364d;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0;transition:.25s}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.right{text-align:right}.hidden{display:none!important}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:14px}.atom{background:#0c1728;border:1px solid #365071;border-radius:14px;padding:15px;text-align:center}.atom strong{font-size:34px;display:block}.dot{color:var(--yellow);font-size:22px;letter-spacing:3px}.bondviz{font-size:30px;text-align:center;color:var(--cyan);padding:8px}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:600px){nav{position:static}.builder{grid-template-columns:1fr}.row>*{min-width:100%}table{font-size:12px}}
+
+.lewis-wrap{max-width:560px;margin:14px auto;padding:18px;background:#0b1627;border:1px solid var(--line);border-radius:16px}
+.lewis-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:54px 70px 54px;gap:7px;align-items:center;justify-items:center;max-width:330px;margin:12px auto}
+.lewis-center{grid-column:2;grid-row:2;width:90px;height:70px;display:grid;place-items:center;border:1px solid #42658e;background:#172b45;border-radius:14px;font-size:34px;font-weight:800}
+.dot-slot{width:42px;height:42px;border-radius:50%;border:1px dashed #6b85a6;background:#14243a;color:var(--yellow);font-size:23px;cursor:pointer;padding:0}
+.dot-slot.filled{border-style:solid;border-color:var(--yellow);background:#3a321d}
+.dot-slot:disabled{opacity:.35;cursor:not-allowed}
+.lewis-grid .top{grid-column:2;grid-row:1}.lewis-grid .left{grid-column:1;grid-row:2}.lewis-grid .right{grid-column:3;grid-row:2}.lewis-grid .bottom{grid-column:2;grid-row:3}
+.lewis-pair{display:flex;gap:5px}.lewis-pair .dot-slot{width:34px;height:34px}
+
+</style>
+</head>
+<body>
+<header>
+<span class="tag">ინტერაქციული სასწავლო პლატფორმა</span>
+<h1>ქიმიის ლაბორატორია</h1>
+<p>იონური და კოვალენტური ბმები — ისწავლე, ააგე ბმები, გაიარე სამი დონის ტესტი და ნახე არა მხოლოდ სწორი პასუხი, არამედ ახსნაც.</p>
+</header>
+<nav>
+<button class="tab active" data-view="learn">📘 სწავლა</button>
+<button class="tab" data-view="builder">⚛️ ბმის აგება</button>
+<button class="tab" data-view="quiz">📝 ტესტი</button>
+<button class="tab" data-view="progressView">🏆 შედეგები</button>
+</nav>
+<main>
+<section id="learn" class="view active">
+<h2>სასწავლო მასალა</h2>
+<p class="muted">გაიარე თემები თანმიმდევრობით. თითოეულ ნაწილში მოცემულია განმარტება, მაგალითები და დასამახსოვრებელი წესები.</p>
+<div class="grid">
+<article class="card"><span class="pill">თემა 1</span><h3>იონური ბმა</h3><p>იონური ბმა არის საპირისპიროდ დამუხტულ იონებს შორის ელექტროსტატიკური მიზიდულობა. ხშირად წარმოიქმნება მეტალსა და არამეტალს შორის.</p><div class="formula">Na → Na⁺ + e⁻</div><div class="formula">Cl + e⁻ → Cl⁻</div><p>შემდეგ Na⁺ და Cl⁻ ერთმანეთს იზიდავს და წარმოიქმნება NaCl-ის იონური კრისტალი.</p></article>
+<article class="card"><span class="pill">თემა 2</span><h3>კოვალენტური ბმა</h3><p>კოვალენტური ბმა წარმოიქმნება, როცა ატომები ერთ ან მეტ ელექტრონულ წყვილს საერთო სარგებლობაში იყენებენ. ძირითადად არამეტალებს შორის გვხვდება.</p><div class="formula">H· + ·H → H:H</div><p>ერთი საერთო წყვილი — ერთმაგი ბმა; ორი — ორმაგი; სამი — სამმაგი.</p></article>
+<article class="card"><span class="pill">თემა 3</span><h3>პოლარული და არაპოლარული ბმა</h3><p>ერთნაირ ატომებს შორის ელექტრონული წყვილი თანაბრად ნაწილდება — ბმა არაპოლარულია (H₂, O₂).</p><p>განსხვავებული ელექტროუარყოფითობისას საერთო წყვილი ერთ ატომთან უფრო ახლოსაა — ბმა პოლარულია (HCl, O–H).</p></article>
+<article class="card"><span class="pill">თემა 4</span><h3>ელექტროუარყოფითობა</h3><p>ელექტროუარყოფითობა არის ატომის უნარი, ქიმიურ ბმაში საერთო ელექტრონული წყვილი თავისკენ მიიზიდოს.</p><p>რაც უფრო დიდია ელექტროუარყოფითობათა სხვაობა, მით უფრო პოლარულია ბმა. ძალიან დიდი სხვაობისას ბმას იონური ხასიათი აქვს.</p><div class="callout">ფთორი (F) ყველაზე მაღალი ელექტროუარყოფითობით გამოირჩევა.</div></article>
+<article class="card"><span class="pill">თემა 5</span><h3>სიგმა (σ) და პი (π) ბმები</h3><p><b>σ ბმა:</b> ორბიტალების ღერძული, პირდაპირი გადაფარვით წარმოიქმნება.</p><p><b>π ბმა:</b> p-ორბიტალების გვერდითი გადაფარვით წარმოიქმნება.</p><table><tr><th>ბმის რიგი</th><th>შემადგენლობა</th></tr><tr><td>ერთმაგი</td><td>1 σ</td></tr><tr><td>ორმაგი</td><td>1 σ + 1 π</td></tr><tr><td>სამმაგი</td><td>1 σ + 2 π</td></tr></table></article>
+<article class="card"><span class="pill">თემა 6</span><h3>ფიზიკური თვისებები</h3><p>იონური ნაერთები ხშირად მყარი, კრისტალური ნივთიერებებია, აქვთ მაღალი დნობის ტემპერატურა. მყარ მდგომარეობაში დენს არ ატარებენ, მაგრამ გამდნარი ან წყალხსნარი ხშირად ატარებს.</p><p>მოლეკულურ კოვალენტურ ნივთიერებებს შეიძლება ჰქონდეთ აირის, სითხის ან მყარი მდგომარეობა; ხშირად დაბალი დნობის ტემპერატურა აქვთ და ელექტრულ დენს არ ატარებენ.</p><div class="callout warn">გამონაკლისები არსებობს: მაგალითად, ალმასი და SiO₂ კოვალენტური ბადის მქონე მყარი ნივთიერებებია და მაღალი დნობის ტემპერატურა აქვთ.</div></article>
+</div>
+<div class="panel">
+<h3>მნიშვნელოვანი განსხვავებები</h3>
+<table><tr><th>ნიშანი</th><th>იონური</th><th>კოვალენტური</th></tr>
+<tr><td>მექანიზმი</td><td>ელექტრონის გადაცემა და იონების მიზიდულობა</td><td>ელექტრონული წყვილის გაზიარება</td></tr>
+<tr><td>ტიპური ელემენტები</td><td>მეტალი + არამეტალი</td><td>არამეტალი + არამეტალი</td></tr>
+<tr><td>ნაწილაკები</td><td>იონები</td><td>მოლეკულები ან ატომთა ქსელი</td></tr>
+<tr><td>დენის გამტარობა</td><td>მყარად — არა; გამდნარში/ხსნარში — ხშირად კი</td><td>მოლეკულური ნაერთები — ჩვეულებრივ არა</td></tr></table>
+</div>
+</section>
+
+<section id="builder" class="view">
+<h2>ბმის ინტერაქციული აგება</h2>
+<p class="muted">აირჩიე ელემენტები და ბმის ტიპი. მოდელი გაჩვენებს ელექტრონების გადაცემის ან გაზიარების სქემას.</p>
+<div class="panel">
+<div class="row">
+<div><label for="atomA">პირველი ელემენტი</label><select id="atomA"><option value="Na">ნატრიუმი (Na)</option><option value="Mg">მაგნიუმი (Mg)</option><option value="H">წყალბადი (H)</option><option value="C">ნახშირბადი (C)</option><option value="O">ჟანგბადი (O)</option><option value="Cl">ქლორი (Cl)</option><option value="F">ფთორი (F)</option><option value="N">აზოტი (N)</option></select></div>
+<div><label for="atomB">მეორე ელემენტი</label><select id="atomB"><option value="Cl">ქლორი (Cl)</option><option value="O">ჟანგბადი (O)</option><option value="H">წყალბადი (H)</option><option value="F">ფთორი (F)</option><option value="Na">ნატრიუმი (Na)</option><option value="C">ნახშირბადი (C)</option><option value="N">აზოტი (N)</option><option value="Mg">მაგნიუმი (Mg)</option></select></div>
+</div>
+<label for="bondType">ბმის მოდელი</label><select id="bondType"><option value="auto">ავტომატურად განსაზღვრე</option><option value="ionic">იონური ბმა</option><option value="single">ერთმაგი კოვალენტური</option><option value="double">ორმაგი კოვალენტური</option><option value="triple">სამმაგი კოვალენტური</option></select>
+<button class="primary" id="buildBtn">ბმის აგება</button>
+<div id="buildResult" class="feedback"><b>აირჩიე ელემენტები და დააჭირე „ბმის აგება“.</b></div>
+</div>
+<div class="callout">შენიშვნა: ეს არის სასწავლო, გამარტივებული ვალენტური მოდელი და არა ყველა რეალური მოლეკულის სრული სივრცული/კვანტური აღწერა.</div>
+</section>
+
+<section id="quiz" class="view">
+<h2>შემაჯამებელი ტესტი</h2>
+<p class="muted">აირჩიე სირთულე. თითოეულ დონეზე 10 კითხვა გელოდება. პასუხის არჩევის შემდეგ გამოჩნდება სწორი პასუხი და ახსნა.</p>
+
+<div class="panel" id="lewisPractice">
+<h3>⚛️ ინტერაქციული დავალება — დასვი ელექტრონული წერტილები</h3>
+<p class="muted">აირჩიე ელემენტი და მის ქიმიურ სიმბოლოს გარშემო დააწკაპე წერტილების ადგილებს. თითოეული წერტილი ერთ ვალენტურ ელექტრონს აღნიშნავს.</p>
+<div class="row">
+ <div><label for="lewisElement">ელემენტი</label><select id="lewisElement">
+ <option value="H">წყალბადი (H)</option><option value="C">ნახშირბადი (C)</option><option value="N">აზოტი (N)</option><option value="O">ჟანგბადი (O)</option><option value="F">ფთორი (F)</option><option value="Na">ნატრიუმი (Na)</option><option value="Mg">მაგნიუმი (Mg)</option><option value="Cl">ქლორი (Cl)</option><option value="Ne">ნეონი (Ne)</option>
+ </select></div>
+ <div><label>საჭირო წერტილები</label><div class="big" id="lewisTarget">1</div></div>
+</div>
+<div class="lewis-wrap">
+ <div class="muted" style="text-align:center">დააჭირე წერტილის ადგილს მის დასამატებლად ან მოსაშორებლად</div>
+ <div class="lewis-grid">
+  <div class="lewis-pair top"><button class="dot-slot" data-side="top" data-slot="0" aria-label="ზედა პირველი წერტილი"></button><button class="dot-slot" data-side="top" data-slot="1" aria-label="ზედა მეორე წერტილი"></button></div>
+  <div class="lewis-pair left"><button class="dot-slot" data-side="left" data-slot="0" aria-label="მარცხენა პირველი წერტილი"></button><button class="dot-slot" data-side="left" data-slot="1" aria-label="მარცხენა მეორე წერტილი"></button></div>
+  <div class="lewis-center" id="lewisSymbol">H</div>
+  <div class="lewis-pair right"><button class="dot-slot" data-side="right" data-slot="0" aria-label="მარჯვენა პირველი წერტილი"></button><button class="dot-slot" data-side="right" data-slot="1" aria-label="მარჯვენა მეორე წერტილი"></button></div>
+  <div class="lewis-pair bottom"><button class="dot-slot" data-side="bottom" data-slot="0" aria-label="ქვედა პირველი წერტილი"></button><button class="dot-slot" data-side="bottom" data-slot="1" aria-label="ქვედა მეორე წერტილი"></button></div>
+ </div>
+ <div class="row"><div><b>დასმულია:</b> <span id="lewisPlaced">0</span></div><div class="right"><button id="clearLewis">გასუფთავება</button></div></div>
+</div>
+<button class="primary" id="checkLewis">პასუხის შემოწმება</button>
+<div id="lewisFeedback"></div>
+<div class="callout">წესი: ჯერ თითოეულ მხარეს თითო ელექტრონი განალაგე, შემდეგ დაიწყე წყვილების შექმნა. წყალბადისთვის საკმარისია 2 ელექტრონი (დუეტი), დანარჩენი ჩამოთვლილი ელემენტებისთვის გამოიყენება ოქტეტის წესი.</div>
+</div>
+
+<div class="panel">
+<div class="row">
+<div><label for="level">დონე</label><select id="level"><option value="easy">ადვილი</option><option value="medium">საშუალო</option><option value="hard">რთული</option></select></div>
+<div><label>შეკითხვა</label><div id="qCount" class="big">0 / 10</div></div>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div id="quizArea"><p>დააჭირე დაწყებას, რომ ტესტი დაიწყო.</p><button class="primary" id="startQuiz">ტესტის დაწყება</button></div>
+</div>
+</section>
+
+<section id="progressView" class="view">
+<h2>შენი შედეგები</h2>
+<div class="grid">
+<div class="card"><div class="muted">ადვილი დონე</div><div class="big" id="easyScore">—</div></div>
+<div class="card"><div class="muted">საშუალო დონე</div><div class="big" id="mediumScore">—</div></div>
+<div class="card"><div class="muted">რთული დონე</div><div class="big" id="hardScore">—</div></div>
+</div>
+<div class="panel"><h3>სწავლის რჩევა</h3><p id="advice" class="muted">ჯერ გაიარე სასწავლო მასალა, შემდეგ დაიწყე ადვილი დონით.</p><button id="resetScores">შედეგების განულება</button></div>
+</section>
+</main>
+<footer>ქიმიის ლაბორატორია • სასწავლო პროექტი • წარმატებები შემაჯამებელზე!</footer>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active');if(b.dataset.view==='progressView')showScores()}));
+
+const questions={
+easy:[
+["რა არის იონური ბმის წარმოქმნის მთავარი მექანიზმი?",["ელექტრონების გაზიარება","ელექტრონის ერთი ატომიდან მეორეზე გადასვლა","ბირთვების გაერთიანება","ნეიტრონების გაცვლა"],1,"იონურ ბმაში ერთი ატომი ელექტრონს გასცემს, მეორე იღებს. შედეგად წარმოიქმნება საპირისპიროდ დამუხტული იონები, რომლებიც ერთმანეთს იზიდავს."],
+["კოვალენტური ბმა ძირითადად რომელ ატომებს შორის წარმოიქმნება?",["მეტალებს შორის","არამეტალებს შორის","მხოლოდ კეთილშობილ აირებს შორის","მხოლოდ მეტალსა და წყალს შორის"],1,"კოვალენტური ბმისას არამეტალის ატომები საერთო ელექტრონულ წყვილს ქმნიან."],
+["რა მუხტი აქვს ელექტრონის დაკარგვით წარმოქმნილ იონს?",["უარყოფითი","დადებითი","ნეიტრალური","მუხტი არ აქვს"],1,"ელექტრონი უარყოფითადაა დამუხტული. მისი დაკარგვისას ატომში პროტონების რაოდენობა ელექტრონების რაოდენობას აჭარბებს, ამიტომ იონი დადებითია."],
+["რომელი ფორმულა ეკუთვნის იონურ ნაერთს?",["H₂","O₂","NaCl","Cl₂"],2,"NaCl შედგება Na⁺ და Cl⁻ იონებისგან. დანარჩენი ჩამონათვალი ერთნაირი არამეტალური ატომების მოლეკულებია."],
+["რამდენი საერთო ელექტრონული წყვილია ერთმაგ კოვალენტურ ბმაში?",["ერთი","ორი","სამი","ოთხი"],0,"ერთმაგ ბმაში ატომები ერთ საერთო ელექტრონულ წყვილს იზიარებენ."],
+["რა არის ელექტროუარყოფითობა?",["ატომის მასა","ბირთვში პროტონების რაოდენობა","ბმაში საერთო ელექტრონების მიზიდვის უნარი","ატომის მოცულობა"],2,"ელექტროუარყოფითობა აღწერს, რამდენად ძლიერად იზიდავს ატომი ქიმიურ ბმაში საერთო ელექტრონულ წყვილს."],
+["რომელია ყველაზე მაღალი ელექტროუარყოფითობის მქონე ელემენტი?",["ნატრიუმი","ფთორი","კალციუმი","ლითიუმი"],1,"ფთორი ყველაზე ელექტროუარყოფითი ელემენტია; იგი ძლიერად იზიდავს ბმაში არსებულ ელექტრონებს."],
+["ერთმაგი კოვალენტური ბმა რისგან შედგება?",["1 σ","1 π","1 σ და 1 π","2 π"],0,"ერთმაგი ბმა არის ერთი სიგმა ბმა. პი ბმა ჩნდება ორმაგ და სამმაგ ბმებში."],
+["რომელ მდგომარეობაში ატარებს მყარი NaCl ელექტრულ დენს?",["ყოველთვის","მყარ მდგომარეობაში","არ ატარებს","მხოლოდ დაბალ ტემპერატურაზე"],2,"მყარ კრისტალში იონები ფიქსირებულ ადგილებზე არიან და თავისუფლად ვერ გადაადგილდებიან. ამიტომ დენს არ ატარებს."],
+["რომელი მოლეკულაა არაპოლარული კოვალენტური ბმის მაგალითი?",["HCl","H₂","H₂O","HF"],1,"H₂-ში ატომები ერთნაირია და ელექტრონულ წყვილს თანაბრად იზიდავენ, ამიტომ ბმა არაპოლარულია."]
+],
+medium:[
+["რომელი იონები წარმოიქმნება კალციუმისა და ქლორის ურთიერთქმედებისას?",["Ca⁻ და Cl⁺","Ca²⁺ და 2Cl⁻","Ca⁺ და Cl²⁻","Ca²⁻ და Cl⁺"],1,"კალციუმი ორ ელექტრონს გასცემს და ხდება Ca²⁺. ქლორის თითოეული ატომი ერთ ელექტრონს იღებს, ამიტომ საჭიროა ორი Cl⁻. ფორმულაა CaCl₂."],
+["რამდენი σ და π ბმაა O₂-ის მოლეკულაში?",["2 σ","1 σ და 1 π","1 σ და 2 π","2 π"],1,"O₂-ში ორმაგი ბმაა. ყოველი ორმაგი ბმა შედგება ერთი σ და ერთი π ბმისგან."],
+["რამდენი σ და π ბმაა N₂-ის მოლეკულაში?",["1 σ და 2 π","2 σ და 1 π","3 σ","3 π"],0,"N₂-ში სამმაგი ბმაა: ერთი σ და ორი π ბმა."],
+["რომელი ბმაა უფრო პოლარული: H–H თუ H–Cl?",["H–H","H–Cl","ორივე ერთნაირია","არცერთი არ არის კოვალენტური"],1,"H და Cl ელექტროუარყოფითობები განსხვავდება, ამიტომ საერთო წყვილი ქლორისკენაა გადაწეული. H–H-ში ატომები ერთნაირია."],
+["რატომ ატარებს NaCl-ის წყალხსნარი დენს?",["წყალი ელექტრონებს ქმნის","იონები ხსნარში გადაადგილდებიან","მოლეკულები მეტალად იქცევა","ქლორი დენს ყოველთვის ატარებს"],1,"წყალში NaCl იშლება მოძრავ Na⁺ და Cl⁻ იონებად. დამუხტული ნაწილაკების გადაადგილება ელექტრულ დენს ატარებს."],
+["რომელი აღწერს სწორად ორმაგ ბმას?",["ორი σ","ორი π","ერთი σ და ერთი π","ერთი σ და ორი π"],2,"ორმაგ ბმაში ერთი ღერძული გადაფარვით წარმოქმნილი σ და ერთი გვერდითი გადაფარვით წარმოქმნილი π ბმაა."],
+["რატომ აქვს ბევრ იონურ ნაერთს მაღალი დნობის ტემპერატურა?",["იონებს შორის ძლიერი ელექტროსტატიკური მიზიდულობის გამო","მოლეკულები ძალიან მსუბუქია","ელექტრონები არ არსებობს","ყველა იონური ნაერთი წყალში უხსნადია"],0,"კრისტალურ ბადეში საპირისპირო იონებს შორის მიზიდულობის დასაძლევად დიდი ენერგიაა საჭირო."],
+["რომელი წყვილი შეიცავს მხოლოდ პოლარულ კოვალენტურ ბმებს?",["H₂ და Cl₂","HCl და HF","NaCl და MgO","O₂ და N₂"],1,"HCl-სა და HF-ში სხვადასხვა ელექტროუარყოფითობის მქონე ატომებია, ამიტომ ბმები პოლარულია."],
+["რა ტიპის ბმაა H₂O-ში O–H ბმა?",["იონური","არაპოლარული კოვალენტური","პოლარული კოვალენტური","მეტალური"],2,"ჟანგბადი წყალბადზე უფრო ელექტროუარყოფითია და საერთო ელექტრონებს უფრო ძლიერად იზიდავს."],
+["რომელი ნივთიერებაა კოვალენტური ბადის მქონე მყარი ნივთიერება?",["NaCl","ალმასი","H₂","CO₂ აირი"],1,"ალმასი ნახშირბადის ატომების უწყვეტი კოვალენტური ქსელია, ამიტომ ძალიან მყარი და მაღალი დნობის ტემპერატურისაა."]
+],
+hard:[
+["რა ფორმულა მიიღება Al³⁺ და O²⁻ იონებისგან?",["AlO","Al₂O₃","Al₃O₂","AlO₂"],1,"მუხტები უნდა დაბალანსდეს: ორი Al³⁺ იძლევა +6-ს, სამი O²⁻ კი −6-ს. ამიტომ უმარტივესი თანაფარდობაა Al₂O₃."],
+["რამდენი σ და π ბმაა CO₂-ის სტრუქტურაში O=C=O?",["2 σ და 2 π","1 σ და 2 π","2 σ და 1 π","4 σ"],0,"CO₂-ს ორი ორმაგი ბმა აქვს. თითოეული ორმაგი ბმა არის 1 σ + 1 π, სულ 2 σ და 2 π."],
+["რომელი მტკიცებაა სწორი იონურ კრისტალზე?",["მყარ მდგომარეობაში იონები თავისუფლად მოძრაობენ","დნობისას იონები მოძრავი ხდება და დენს ატარებს","იონურ ნაერთებს ყოველთვის დაბალი დნობის ტემპერატურა აქვთ","იონური ბმა ელექტრონული წყვილის თანაბარი გაზიარებაა"],1,"მყარ კრისტალში იონები ბადის კვანძებში ფიქსირდება. დნობისას ბადე ირღვევა და იონებს გადაადგილება შეუძლიათ."],
+["A და B ატომების ელექტროუარყოფითობები მნიშვნელოვნად განსხვავდება. რას ველით?",["საერთო წყვილი თანაბრად განაწილდება","ბმა უფრო პოლარული/იონური ხასიათის იქნება","ბმა აუცილებლად არაპოლარულია","ელექტრონები გაქრება"],1,"ელექტროუარყოფითობათა დიდი სხვაობა ელექტრონული სიმკვრივის ძლიერ გადაწევას იწვევს; უკიდურეს შემთხვევაში ბმა იონურ ხასიათს იძენს."],
+["რომელი მოლეკულა შეიცავს სამმაგ ბმას?",["H₂","O₂","N₂","H₂O"],2,"N₂-ში აზოტის ატომებს შორის სამი საერთო წყვილია. ეს არის ერთი σ და ორი π ბმა."],
+["რატომ არ არის CO₂-ის თითოეული C=O ბმა არაპოლარული?",["ნახშირბადსა და ჟანგბადს განსხვავებული ელექტროუარყოფითობა აქვთ","ორივე ატომი ერთნაირია","ბმა იონურია","მოლეკულაში ელექტრონები არ არის"],0,"ჟანგბადი უფრო ელექტროუარყოფითია, ამიტომ თითოეული C=O ბმა პოლარულია. (მთელი CO₂ მოლეკულა კი სიმეტრიის გამო არაპოლარულია.)"],
+["რომელი შედარებაა სწორი მოლეკულურ და კოვალენტურ ბადის მქონე ნივთიერებებს შორის?",["ორივეს ყოველთვის დაბალი დნობის ტემპერატურა აქვს","ბადის მქონე ნივთიერებებს ხშირად მაღალი დნობის ტემპერატურა აქვთ","მოლეკულური ნივთიერებები ყოველთვის დენს ატარებენ","ბადის მქონე ნივთიერებები იონებისგან შედგება"],1,"კოვალენტურ ბადეში ატომები მთელ კრისტალში ძლიერი ბმებით არიან დაკავშირებული, ამიტომ მის დასაშლელად დიდი ენერგიაა საჭირო."],
+["რამდენი σ და π ბმაა C₂H₄-ში (ეთენი), H₂C=CH₂?",["5 σ და 1 π","4 σ და 2 π","6 σ და 1 π","5 σ და 2 π"],0,"C=C ორმაგი ბმა იძლევა 1 σ + 1 π-ს. ოთხი C–H ერთმაგი ბმა იძლევა კიდევ 4 σ-ს. ჯამში 5 σ და 1 π."],
+["რატომ ატარებს გრაფიტი ელექტრულ დენს, მიუხედავად იმისა, რომ კოვალენტური ბადის ნივთიერებაა?",["მასში მოძრავი/დელოკალიზებული ელექტრონებია","მასში თავისუფალი იონებია","იგი მთლიანად მეტალია","მასში ბმები არ არსებობს"],0,"გრაფიტში თითო ნახშირბადის ატომს აქვს დელოკალიზებული ელექტრონები, რომლებსაც ფენების გასწვრივ გადაადგილება შეუძლიათ."],
+["რომელი პასუხი აღწერს სწორად ბმის წარმოქმნას MgCl₂-ში?",["Mg იღებს ორ ელექტრონს ორი Cl-ისგან","Mg გასცემს თითო ელექტრონს ორ Cl ატომს; მიიღება Mg²⁺ და 2Cl⁻","Mg და Cl ელექტრონებს სამ-სამად იზიარებენ","წარმოიქმნება Mg⁻ და Cl⁺"],1,"მაგნიუმს გარე შრეზე ორი ელექტრონი აქვს და ორივეს გასცემს. თითო ქლორი ერთ ელექტრონს იღებს. შედეგად წარმოიქმნება Mg²⁺ და ორი Cl⁻."]
+]
+};
+let current=[],idx=0,score=0,answered=false,levelNow='easy';
+let scores=JSON.parse(localStorage.getItem('chemScores')||'{}');
+function startQuiz(){levelNow=$('#level').value;current=questions[levelNow];idx=0;score=0;renderQuestion()}
+function renderQuestion(){
+ answered=false;$('#qCount').textContent=`${idx+1} / ${current.length}`;$('#bar').style.width=(idx/current.length*100)+'%';
+ const q=current[idx];$('#quizArea').innerHTML=`<div class="muted">კითხვა ${idx+1} • ${levelNow==='easy'?'ადვილი':levelNow==='medium'?'საშუალო':'რთული'}</div><div class="question">${q[0]}</div><div class="answers">${q[1].map((a,i)=>`<button class="answer" data-i="${i}">${String.fromCharCode(აCode(i))}) ${a}</button>`).join('')}</div><div id="feedback"></div>`;
+ document.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>chooseAnswer(+b.dataset.i)));
+}
+function აCode(i){return 0x10D0+i}
+function chooseAnswer(n){if(answered)return;answered=true;const q=current[idx],ok=n===q[2];if(ok)score++;document.querySelectorAll('.answer').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('correct');if(i===n&&!ok)b.classList.add('wrong')});
+ $('#feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'✓ სწორია!':'✗ ეს პასუხი არასწორია.'}</b><p><b>სწორი პასუხი:</b> ${q[1][q[2]]}</p><p><b>როგორ მივედით პასუხამდე:</b> ${q[3]}</p><button class="primary" id="nextBtn">${idx===current.length-1?'შედეგის ნახვა':'შემდეგი კითხვა →'}</button></div>`;
+ $('#nextBtn').addEventListener('click',()=>{idx++;if(idx<current.length)renderQuestion();else finishQuiz()});
+}
+function finishQuiz(){scores[levelNow]={score,total:current.length};localStorage.setItem('chemScores',JSON.stringify(scores));$('#qCount').textContent=`${current.length} / ${current.length}`;$('#bar').style.width='100%';$('#quizArea').innerHTML=`<div class="feedback good"><div class="big">${score} / ${current.length}</div><h3>${score>=9?'შესანიშნავია!':score>=7?'ძალიან კარგი შედეგია!':score>=5?'კარგი დასაწყისია!':'კიდევ ერთხელ გადაიკითხე მასალა.'}</h3><p>სწორი პასუხები: ${score}; არასწორი პასუხები: ${current.length-score}.</p><p>ყოველი კითხვის შემდეგ ახსნა ნახე — ეს დაგეხმარება შეცდომების გააზრებაში.</p><button class="primary" id="again">ამ დონის თავიდან გავლა</button> <button id="other">სხვა დონის არჩევა</button></div>`;$('#again').onclick=startQuiz;$('#other').onclick=()=>{$('#level').focus();$('#quizArea').innerHTML='<p>აირჩიე დონე და დაიწყე ახალი ტესტი.</p><button class="primary" id="startAgain">ტესტის დაწყება</button>';$('#startAgain').onclick=startQuiz}}
+$('#startQuiz').addEventListener('click',startQuiz);
+function showScores(){['easy','medium','hard'].forEach(k=>$('#'+k+'Score').textContent=scores[k]?`${scores[k].score}/${scores[k].total}`:'—');const vals=Object.values(scores);$('#advice').textContent=vals.length?`შენ უკვე გაიარე ${vals.length} დონე. ${vals.every(v=>v.score>=8)?'ძალიან კარგად ფლობ მასალას!':'გადახედე იმ თემებს, სადაც შეცდომები დაუშვი, და სცადე ხელახლა.'}`:'ჯერ ტესტი არ გაგივლია. დაიწყე ადვილი დონით.'}
+$('#resetScores').onclick=()=>{if(confirm('ნამდვილად გინდა შედეგების განულება?')){scores={};localStorage.removeItem('chemScores');showScores()}};
+
+const elements={Na:{name:'ნატრიუმი',type:'metal',val:1,en:0.93},Mg:{name:'მაგნიუმი',type:'metal',val:2,en:1.31},H:{name:'წყალბადი',type:'nonmetal',val:1,en:2.20},C:{name:'ნახშირბადი',type:'nonmetal',val:4,en:2.55},O:{name:'ჟანგბადი',type:'nonmetal',val:2,en:3.44},Cl:{name:'ქლორი',type:'nonmetal',val:1,en:3.16},F:{name:'ფთორი',type:'nonmetal',val:1,en:3.98},N:{name:'აზოტი',type:'nonmetal',val:3,en:3.04}};
+$('#buildBtn').onclick=()=>{
+ const a=$('#atomA').value,b=$('#atomB').value,t=$('#bondType').value,A=elements[a],B=elements[b],diff=Math.abs(A.en-B.en);
+ let ionic=t==='ionic'||(t==='auto'&&A.type!==B.type&&diff>1.7);
+ let result='';
+ if(a===b&&t==='auto')ionic=false;
+ if(ionic){
+  let metal=A.type==='metal'?a:b,non=A.type==='nonmetal'?a:b;
+  const m=elements[metal],n=elements[non];
+  result=`<h3>იონური ბმის მოდელი: ${metal} და ${non}</h3><div class="builder"><div class="atom"><strong>${metal}</strong>${m.name}<div class="dot">ელექტრონი გაიცემა</div></div><div class="atom"><strong>${non}</strong>${n.name}<div class="dot">ელექტრონი მიიღება</div></div></div><div class="bondviz">${metal}<sup>+</sup> ⋯ ${non}<sup>−</sup></div><p><b>ნაბიჯი 1.</b> მეტალის ატომი გასცემს გარე ელექტრონს/ელექტრონებს.</p><p><b>ნაბიჯი 2.</b> არამეტალის ატომი იღებს ელექტრონს/ელექტრონებს.</p><p><b>ნაბიჯი 3.</b> წარმოიქმნება საპირისპირო მუხტის იონები, რომელთა მიზიდულობაც ქმნის იონურ ბმას.</p><p class="muted">შენიშვნა: ზუსტი იონური ფორმულის დასადგენად საჭიროა იონების მუხტების დაბალანსება.</p>`;
+ }else{
+  let order=t==='double'?2:t==='triple'?3:1;
+  if(t==='auto')order=(a===b&&['O','N'].includes(a))?(a==='O'?2:3):1;
+  const symbols=''.repeat(0);
+  result=`<h3>კოვალენტური ბმის მოდელი: ${a} და ${b}</h3><div class="builder"><div class="atom"><strong>${a}</strong>${A.name}<div class="dot">ვალენტური e⁻</div></div><div class="atom"><strong>${b}</strong>${B.name}<div class="dot">ვალენტური e⁻</div></div></div><div class="bondviz">${a} ${'—'.repeat(order)} ${b}</div><p><b>ნაბიჯი 1.</b> ორივე ატომს აქვს ვალენტური ელექტრონები.</p><p><b>ნაბიჯი 2.</b> ატომები ${order===1?'ერთ':order===2?'ორ':'სამ'} საერთო ელექტრონულ წყვილს იზიარებენ.</p><p><b>ნაბიჯი 3.</b> ${order===1?'ერთმაგი ბმა შეიცავს 1 σ ბმას.':order===2?'ორმაგი ბმა შეიცავს 1 σ და 1 π ბმას.':'სამმაგი ბმა შეიცავს 1 σ და 2 π ბმას.'}</p><p>ელექტროუარყოფითობათა სხვაობა: <b>${diff.toFixed(2)}</b>. ${diff<0.4?'ბმა დაახლოებით არაპოლარულია.':diff<1.7?'ბმა პოლარული კოვალენტურია.':'ბმას ძლიერი პოლარობა/იონური ხასიათი აქვს.'}</p>`;
+ }
+ $('#buildResult').innerHTML=result;
+};
+
+const lewisValence={H:1,C:4,N:5,O:6,F:7,Na:1,Mg:2,Cl:7,Ne:8};
+let lewisDots={top:[false,false],right:[false,false],bottom:[false,false],left:[false,false]};
+function drawLewis(){
+ const el=$('#lewisElement').value;$('#lewisSymbol').textContent=el;$('#lewisTarget').textContent=lewisValence[el];
+ let count=0;
+ document.querySelectorAll('.dot-slot').forEach(btn=>{const on=lewisDots[btn.dataset.side][+btn.dataset.slot];btn.textContent=on?'•':'';btn.classList.toggle('filled',on);if(on)count++});
+ $('#lewisPlaced').textContent=count;
+}
+function clearLewis(){lewisDots={top:[false,false],right:[false,false],bottom:[false,false],left:[false,false]};drawLewis();$('#lewisFeedback').innerHTML=''}
+document.querySelectorAll('.dot-slot').forEach(btn=>btn.addEventListener('click',()=>{
+ const side=btn.dataset.side,slot=+btn.dataset.slot;
+ lewisDots[side][slot]=!lewisDots[side][slot];drawLewis();$('#lewisFeedback').innerHTML='';
+}));
+$('#lewisElement').addEventListener('change',()=>{clearLewis()});
+$('#clearLewis').addEventListener('click',clearLewis);
+$('#checkLewis').addEventListener('click',()=>{
+ const el=$('#lewisElement').value,need=lewisValence[el],sides=Object.values(lewisDots);
+ const count=sides.flat().filter(Boolean).length;
+ const singlesFirst=sides.every(pair=>!pair[1]||pair[0]);
+ const onePerSideBeforePair=(sides.every(pair=>!pair[1])||sides.every(pair=>pair[0]));
+ const valid=count===need&&singlesFirst&&onePerSideBeforePair;
+ let msg='';
+ if(valid){
+  msg=`<div class="feedback good"><b>✓ სწორია!</b><p>${el}-ს აქვს ${need} ვალენტური ელექტრონი და შენ სწორად განათავსე ყველა წერტილი.</p><p><b>როგორ მივედით პასუხამდე:</b> ვალენტური ელექტრონების რაოდენობა განვსაზღვრეთ ელემენტის ჯგუფის მიხედვით. შემდეგ თითოეული ელექტრონი სიმბოლოს გარშემო განვალაგეთ — ჯერ ცალ-ცალკე მხარეებზე, შემდეგ კი წყვილებად.</p></div>`;
+ }else{
+  const reason=count!==need?`შენ დასვი ${count} წერტილი, მაგრამ ${el}-ს აქვს ${need} ვალენტური ელექტრონი.`:
+   !singlesFirst?'წყვილის მეორე ელექტრონი იმ მხარეს დასვი, სადაც პირველი ჯერ არ იყო განთავსებული.':
+   'წყვილების შექმნამდე თითოეულ მხარეს თითო ელექტრონი უნდა განთავსდეს.';
+  msg=`<div class="feedback bad"><b>✗ ჯერ არ არის სწორი.</b><p>${reason}</p><p><b>როგორ გაასწორო:</b> შეამოწმე ელემენტის ვალენტური ელექტრონების რაოდენობა და წერტილები ჯერ ოთხივე მხარეს თითო-თითოდ განათავსე. ამის შემდეგ დაამატე მეორე წერტილები წყვილების შესაქმნელად.</p><p><b>სწორი რაოდენობა:</b> ${need} წერტილი.</p></div>`;
+ }
+ $('#lewisFeedback').innerHTML=msg;
+});
+drawLewis();
+
+showScores();
+</script>
+</body></html>
